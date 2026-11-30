@@ -242,6 +242,9 @@ input[type=range]{width:100%;accent-color:var(--gold);margin-top:16px}
 .xb{align-self:flex-end;border:0;background:none;color:var(--ink);font-size:32px;cursor:pointer;line-height:1}
 .toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;transition:all .3s;z-index:70;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+
+.notice{background:var(--gold);color:#fff;text-align:center;font-weight:700;font-size:14px;padding:9px 16px}
+.hidden{display:none!important}
 </style>
 </head>
 <body>
@@ -253,49 +256,44 @@ input[type=range]{width:100%;accent-color:var(--gold);margin-top:16px}
 <symbol id="phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></symbol>
 <symbol id="gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></g></symbol>
 </svg>
-
+<div class="notice hidden" id="notice"></div>
 <header class="hdr">
- <a class="logo" href="#top" aria-label="Catering by Diana Shugaipova"><small>CATERING BY</small><b>Diana Shugaipova</b></a>
- <nav class="nav"><a href="#sets">Сеты и цены</a><a href="#calc">Калькулятор</a><a href="#ny">Новый год</a><a href="#formats">Форматы</a><a href="#works">Работы</a><a href="#order">Заказ</a></nav>
- <div class="hr"><a class="btn b-dark" href="#order">Заказать фуршет</a><a class="ib" href="tel:+77058653366" aria-label="Позвонить"><svg><use href="#phone"/></svg></a><button class="ib" type="button" aria-label="Настройки" onclick="tog(1)"><svg><use href="#gear"/></svg></button></div>
+ <a class="logo" href="#top" aria-label="Catering by Diana Shugaipova"><small id="brSmall">CATERING BY</small><b id="brName">Diana Shugaipova</b></a>
+ <nav class="nav" id="nav"><a href="#sets">Сеты и цены</a><a href="#calc" data-sec="calc">Калькулятор</a><a href="#ny" data-sec="ny">Новый год</a><a href="#formats" data-sec="formats">Форматы</a><a href="#works" data-sec="works">Работы</a><a href="#order">Заказ</a></nav>
+ <div class="hr"><a class="btn b-dark" href="#order">Заказать фуршет</a><a class="ib" id="hdrTel" href="tel:+77058653366" aria-label="Позвонить"><svg><use href="#phone"/></svg></a><button class="ib" type="button" aria-label="Настройки" onclick="tog(1)"><svg><use href="#gear"/></svg></button></div>
 </header>
 
 <main id="top">
 <section class="hero">
  <div>
-  <p class="eye">Кейтеринг · Петропавловск</p>
-  <h1>Красивые гастрономические <em>события</em></h1>
-  <p class="lead">Фуршеты, кофе-брейки и готовые боксы для бизнеса и частных мероприятий. Канапе, брускетты и тарталетки, которые хочется сначала сфотографировать, а потом попробовать.</p>
-  <div class="acts"><a class="btn b-dark" href="#sets">Выбрать сет</a><a class="btn b-line" href="https://wa.me/77058653366?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%94%D0%B8%D0%B0%D0%BD%D0%B0%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D1%84%D1%83%D1%80%D1%88%D0%B5%D1%82." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Написать в WhatsApp</a></div>
-  <div class="facts">
-   <div><b>4</b><span>готовых сета</span></div>
-   <div><b>от 2 400 ₸</b><span>на гостя</span></div>
-   <div><b>25</b><span>гостей в базовом сете</span></div>
-   <div><b>09–22</b><span>принимаем заказы</span></div>
-  </div>
+  <p class="eye" id="heroEye"></p>
+  <h1 id="heroTitle"></h1>
+  <p class="lead" id="heroLead"></p>
+  <div class="acts"><a class="btn b-dark" href="#sets">Выбрать сет</a><a class="btn b-line" id="heroWa" href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Написать в WhatsApp</a></div>
+  <div class="facts" id="facts"></div>
  </div>
  <div class="hv reveal">
-  <div class="frame main"><img src="hero.webp" alt="Фуршетный стол: канапе, брускетты, тарталетки" style="object-position:50% 70%"></div>
-  <div class="frame sub"><img src="bru.webp" alt="Брускетты с лососем, ростбифом и креветкой" loading="lazy" style="object-position:50% 40%"></div>
-  <div class="seal">Welcome drink<b>в каждом сете</b></div>
+  <div class="frame main"><img id="heroImg" src="hero.webp" alt="Фуршетный стол: канапе, брускетты, тарталетки" style="object-position:50% 70%"></div>
+  <div class="frame sub"><img id="heroImg2" src="bru.webp" alt="Закуски крупным планом" loading="lazy" style="object-position:50% 40%"></div>
+  <div class="seal" id="seal"></div>
  </div>
 </section>
 
-<div class="marq" aria-hidden="true"><div><span>Канапе <i>✦</i></span><span>Брускетты <i>✦</i></span><span>Тарталетки <i>✦</i></span><span>Мини-бургеры <i>✦</i></span><span>Профитроли <i>✦</i></span><span>Кофе-брейк <i>✦</i></span><span>Готовые боксы <i>✦</i></span><span>Канапе <i>✦</i></span><span>Брускетты <i>✦</i></span><span>Тарталетки <i>✦</i></span><span>Мини-бургеры <i>✦</i></span><span>Профитроли <i>✦</i></span><span>Кофе-брейк <i>✦</i></span><span>Готовые боксы <i>✦</i></span></div></div>
+<div class="marq" aria-hidden="true"><div id="marq"></div></div>
 
 <section class="band dark" id="sets"><div class="wrap">
- <p class="eye">Сеты и цены</p>
- <h2>Четыре сета на <em>25 гостей</em></h2>
- <p class="lead">Выберите сет под формат события. В каждом по 15 штук каждой позиции и welcome drink для гостей. Если гостей больше или меньше, посчитаем в калькуляторе ниже.</p>
+ <p class="eye" id="setsEye"></p>
+ <h2 id="setsTitle"></h2>
+ <p class="lead" id="setsLead"></p>
  <div class="sets" id="setsGrid"></div>
- <p class="note">Цены актуальны на 12 ноября 2026 года. Точную сумму и состав Диана подтвердит в WhatsApp.</p>
+ <p class="note" id="setsNote"></p>
 </div></section>
 
 <section class="band" id="calc"><div class="wrap calc">
  <div>
-  <p class="eye">Калькулятор</p>
-  <h2>Сколько будет <em>гостей?</em></h2>
-  <p class="lead">Укажите количество гостей и выберите сет. Мы покажем примерную стоимость и сколько закусок придётся на каждого.</p>
+  <p class="eye" id="calcEye"></p>
+  <h2 id="calcTitle"></h2>
+  <p class="lead" id="calcLead"></p>
  </div>
  <div class="cbox reveal">
   <span class="lbl">Гостей</span>
@@ -304,166 +302,189 @@ input[type=range]{width:100%;accent-color:var(--gold);margin-top:16px}
   <span class="lbl" style="margin-top:26px">Сет</span>
   <div class="chips" id="cset"></div>
   <div class="res">
-   <div class="big"><b id="rp">60 000 ₸</b><span>примерная стоимость</span></div>
-   <div><b id="rn">90</b><span>закусок всего</span></div>
-   <div><b id="rg">3,6</b><span>закуски на гостя</span></div>
+   <div class="big"><b id="rp">0 ₸</b><span>примерная стоимость</span></div>
+   <div><b id="rn">0</b><span>закусок всего</span></div>
+   <div><b id="rg">0</b><span>закуски на гостя</span></div>
   </div>
   <a class="btn b-gold" style="width:100%;margin-top:26px" id="calcGo" href="#order">Оформить заказ с этим расчётом</a>
-  <p class="hint">Расчёт примерный: сеты собраны на 25 гостей. Под ваше количество Диана подберёт точный состав и сумму.</p>
+  <p class="hint" id="calcHint"></p>
  </div>
 </div></section>
 
 <section class="band" id="formats" style="padding-top:0"><div class="wrap">
- <p class="eye">Форматы</p>
- <h2>Для бизнеса и <em>частных</em> мероприятий</h2>
- <div class="fmt">
-  <div class="reveal"><small>01</small><h3>Фуршет</h3><p>Канапе, брускетты и тарталетки на красивой подаче для открытий, презентаций, дней рождения и праздников.</p></div>
-  <div class="reveal"><small>02</small><h3>Кофе-брейк</h3><p>Лёгкие закуски и сладкое для конференций, тренингов, семинаров и деловых встреч.</p></div>
-  <div class="reveal"><small>03</small><h3>Кейтеринг под ключ</h3><p>Подберём меню под ваше событие, формат и количество гостей.</p></div>
-  <div class="reveal"><small>04</small><h3>Готовые боксы</h3><p>Боксы с закусками к праздничному столу, в офис или в подарок.</p></div>
-  <div class="reveal"><small>05</small><h3>Заморозка</h3><p>Готовые изделия, которые можно хранить в морозилке. Ассортимент уточняйте в WhatsApp.</p></div>
-  <div class="reveal"><small>06</small><h3>Свой состав</h3><p>Хотите заменить позиции в сете или собрать меню с нуля? Напишите, соберём под вас.</p></div>
- </div>
+ <p class="eye" id="fmtEye"></p>
+ <h2 id="fmtTitle"></h2>
+ <div class="fmt" id="fmtList"></div>
 </div></section>
 
 <section class="band ny" id="ny"><div class="wrap">
- <div class="nyhead"><p class="eye">Сезонное предложение</p><h2>Новогодние <em>сеты</em></h2><p class="lead">Праздничный стол без готовки: закуски и бенто-салаты, красиво собранные к празднику. Выберите сет и забронируйте дату заранее, в декабре дни разбирают быстро.</p></div>
+ <div class="nyhead"><p class="eye" id="nyEye"></p><h2 id="nyTitle"></h2><p class="lead" id="nyLead"></p></div>
  <div class="nysets" id="nySets"></div>
 </div></section>
 
 <section class="band" id="works"><div class="wrap">
- <p class="eye">Наши работы</p>
- <h2>Так выглядят <em>наши столы</em></h2>
- <div class="gal">
-  <figure class="frame reveal" style="margin:0 0 14px"><img src="hero.webp" alt="Фуршет: брускетты, тарталетки, фрукты" loading="lazy"><figcaption>Фуршет на открытии</figcaption></figure>
-  <figure class="frame reveal" style="margin:0 0 14px"><img src="tart.webp" alt="Тарталетки и мини-сэндвичи" loading="lazy"><figcaption>Тарталетки и мини-сэндвичи</figcaption></figure>
-  <figure class="frame reveal" style="margin:0 0 14px"><img src="event.webp" alt="Фуршет на открытии магазина" loading="lazy"><figcaption>Открытие бутика</figcaption></figure>
-  <figure class="frame reveal" style="margin:0 0 14px"><img src="canape.webp" alt="Канапе с черри и салями" loading="lazy"><figcaption>Канапе</figcaption></figure>
-  <figure class="frame reveal" style="margin:0 0 14px"><img src="table2.webp" alt="Стол с выпечкой, сладостями и брускеттами" loading="lazy"><figcaption>Фуршет со сладким столом</figcaption></figure>
-  <figure class="frame reveal" style="margin:0 0 14px"><img src="fruit.webp" alt="Фруктовые канапе" loading="lazy"><figcaption>Фруктовые канапе</figcaption></figure>
-  <figure class="frame reveal" style="margin:0 0 14px"><img src="bru.webp" alt="Брускетты с лососем, ростбифом и креветкой" loading="lazy"><figcaption>Брускетты</figcaption></figure>
- </div>
- <div class="acts" style="justify-content:center"><a class="btn b-line" href="https://instagram.com/catering_dianashugaipova" target="_blank" rel="noopener"><svg><use href="#ig"/></svg>Больше работ в Instagram</a></div>
+ <p class="eye" id="wkEye"></p>
+ <h2 id="wkTitle"></h2>
+ <div class="gal" id="gal"></div>
+ <div class="acts" style="justify-content:center"><a class="btn b-line" id="igBtn" href="#" target="_blank" rel="noopener"><svg><use href="#ig"/></svg>Больше работ в Instagram</a></div>
 </div></section>
 
-<section class="band" style="background:var(--bg2)"><div class="wrap">
- <p class="eye">Как заказать</p>
- <h2>Четыре шага до <em>красивого стола</em></h2>
- <div class="steps">
-  <div class="reveal"><b>Выберите сет</b><span>Или опишите своё событие, соберём меню под вас.</span></div>
-  <div class="reveal"><b>Укажите дату и гостей</b><span>Дата, время, место и количество гостей в форме ниже.</span></div>
-  <div class="reveal"><b>Подтвердим в WhatsApp</b><span>Диана уточнит детали, состав и итоговую сумму.</span></div>
-  <div class="reveal"><b>Наслаждайтесь событием</b><span>Ваши гости получают вкусный и красивый стол.</span></div>
- </div>
+<section class="band" id="stepsSec" style="background:var(--bg2)"><div class="wrap">
+ <p class="eye" id="stEye"></p>
+ <h2 id="stTitle"></h2>
+ <div class="steps" id="stList"></div>
 </div></section>
 
 <section class="band" id="order"><div class="wrap order">
  <div>
-  <p class="eye">Заказ</p>
-  <h2>Забронируйте <em>дату</em></h2>
-  <p class="lead">Заполните форму, и заявка придёт Диане в WhatsApp уже со всеми деталями. Заказы принимаем ежедневно с 09:00 до 22:00.</p>
-  <div class="contact">
-   <a href="https://wa.me/77058653366" target="_blank" rel="noopener"><span class="ci"><svg><use href="#wa"/></svg></span><span><small>WhatsApp и звонки</small>+7 705 865 33 66</span></a>
-   <a href="https://instagram.com/catering_dianashugaipova" target="_blank" rel="noopener"><span class="ci"><svg><use href="#ig"/></svg></span><span><small>Instagram</small>@catering_dianashugaipova</span></a>
-   <div><span class="ci"><svg><use href="#clock"/></svg></span><span><small>Приём заказов</small>Ежедневно 09:00–22:00</span></div>
-   <div><span class="ci"><svg><use href="#pin"/></svg></span><span><small>Город</small>Петропавловск</span></div>
-  </div>
+  <p class="eye" id="orEye"></p>
+  <h2 id="orTitle"></h2>
+  <p class="lead" id="orLead"></p>
+  <div class="contact" id="contactList"></div>
  </div>
  <form class="form cbox" id="f">
   <div class="two"><label>Имя<input id="n" required autocomplete="name" placeholder="Как к вам обращаться"></label><label>Телефон<input id="p" type="tel" required autocomplete="tel" placeholder="+7 7__ ___ __ __"></label></div>
-  <div class="two"><label>Формат<select id="fm"><option>Фуршет</option><option>Кофе-брейк</option><option>Кейтеринг под ключ</option><option>Готовые боксы</option><option>Новогодний сет</option><option>Заморозка</option></select></label><label>Сет<select id="st"></select></label></div>
+  <div class="two"><label>Формат<select id="fm"></select></label><label>Сет<select id="st"></select></label></div>
   <div class="two"><label>Дата<input id="dt" type="date" required></label><label>Время<input id="tm" type="time" value="18:00"></label></div>
   <div class="two"><label>Гостей<input id="gs" type="number" min="1" max="1000" value="25"></label><label>Место<input id="pl" placeholder="Адрес, ресторан или офис"></label></div>
   <label>Пожелания<textarea id="cm" placeholder="Повод, без чего-то из состава, сладкое, напитки"></textarea></label>
-  <div class="sum"><span>Примерная стоимость</span><b id="fs">60 000 ₸</b></div>
+  <div class="sum"><span>Примерная стоимость</span><b id="fs">—</b></div>
   <button class="btn b-dark" type="submit"><svg><use href="#wa"/></svg>Отправить заявку в WhatsApp</button>
  </form>
 </div></section>
 </main>
 
 <footer class="foot"><div class="wrap">
- <div><a class="logo" href="#top"><small>CATERING BY</small><b>Diana Shugaipova</b></a><p style="margin-top:16px;max-width:380px">Создаём красивые гастрономические события для бизнеса и частных мероприятий в Петропавловске.</p></div>
- <div><h4>Меню</h4><a href="#sets">Сеты и цены</a><a href="#calc">Калькулятор</a><a href="#formats">Форматы</a><a href="#works">Работы</a></div>
- <div><h4>Связь</h4><a href="https://wa.me/77058653366" target="_blank" rel="noopener">WhatsApp +7 705 865 33 66</a><a href="https://instagram.com/catering_dianashugaipova" target="_blank" rel="noopener">Instagram</a><p style="margin-top:18px;font-size:12.5px">© 2026 Catering by Diana Shugaipova<br>Сайт сделан в <a href="https://sitemakerkz.com" target="_blank" rel="noopener" style="display:inline;text-decoration:underline">SiteMaker</a></p></div>
+ <div><a class="logo" href="#top"><small id="ftSmall">CATERING BY</small><b id="ftName">Diana Shugaipova</b></a><p style="margin-top:16px;max-width:380px" id="ftAbout"></p></div>
+ <div><h4>Меню</h4><a href="#sets">Сеты и цены</a><a href="#calc" data-sec="calc">Калькулятор</a><a href="#ny" data-sec="ny">Новый год</a><a href="#formats" data-sec="formats">Форматы</a><a href="#works" data-sec="works">Работы</a></div>
+ <div><h4>Связь</h4><a id="ftWa" href="#" target="_blank" rel="noopener">WhatsApp</a><a id="ftIg" href="#" target="_blank" rel="noopener">Instagram</a><p style="margin-top:18px;font-size:12.5px">© <span id="yr">2026</span> <span id="ftCopy">Catering by Diana Shugaipova</span><br>Сайт сделан в <a href="https://sitemakerkz.com" target="_blank" rel="noopener" style="display:inline;text-decoration:underline">SiteMaker</a></p></div>
 </div></footer>
 
-<a class="fab" href="https://wa.me/77058653366?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%94%D0%B8%D0%B0%D0%BD%D0%B0%21%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0." target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#wa"/></svg></a>
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#wa"/></svg></a>
 <div class="toast" id="toast"></div>
 
 <div class="panel" id="panel" onclick="if(event.target===this)tog(0)"><div class="sheet">
  <button class="xb" type="button" onclick="tog(0)" aria-label="Закрыть">×</button>
  <h3>Настройки</h3>
  <div class="srow">Тема<div class="seg" id="th"><button type="button" data-t="light">Светлая</button><button type="button" data-t="dark">Тёмная</button></div></div>
- <div class="srow">Позвонить<a href="tel:+77058653366" style="color:var(--gold);text-decoration:none">+7 705 865 33 66</a></div>
+ <div class="srow">Позвонить<a id="pnTel" href="#" style="color:var(--gold);text-decoration:none"></a></div>
  <div class="promo"><b>Хотите похожий сайт для бизнеса?</b><p>Сделаем такой же сайт для вашего бизнеса за 1–2 дня.</p><a href="https://wa.me/77476128411?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D1%85%D0%BE%D0%B6%D0%B8%D0%B9%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>8 747 612 84 11</a></div>
 </div></div>
 
+<script src="content.js?v=1"></script>
 <script>
-/* ===== Данные сайта (сеты и цены) ===== */
-var WA='77058653366';
-var SETS=[
- {id:'base',name:'Базовый',price:60000,img:'canape.webp',pos:'50% 45%',items:['Канапе с креветкой','Канапе с суджуком','Брускетта «Капрезе»','Брускетта с ростбифом','Тарталетка «Жульен»','Тарталетка с красной икрой']},
- {id:'fine',name:'Изысканный',price:90000,img:'bru.webp',pos:'50% 35%',items:['Канапе с черри и фетой','Канапе с креветкой','Тарталетка «Жульен»','Тарталетка с красной икрой','Брускетта с печёным перцем','Брускетта с красной рыбой','Мини-бургеры','Профитроли с печенью']},
- {id:'prem',name:'Премиальный',price:130000,img:'tart.webp',pos:'50% 40%',items:['Канапе с креветкой','Канапе с суджуком','Канапе Meatball','Тарталетка «Жульен»','Тарталетка с красной икрой','Брускетта с карамелизированной грушей','Брускетта «Капрезе»','Брускетта с ростбифом','Мини-бургеры','Профитроль с печенью','Профитроль с красной рыбой']},
- {id:'auth',name:'Авторский',price:170000,img:'hero.webp',pos:'50% 75%',items:['Канапе с форелью','Канапе с креветкой','Канапе с черри и фетой','Канапе с сыром бри','Канапе Meatball','Брускетта с ростбифом','Брускетта с красной рыбой','Брускетта «Капрезе»','Тарталетка «Жульен»','Тарталетка с красной икрой','Профитроль с красной рыбой','Мини-бургеры','Мини-сэндвичи']}
-];
-var NY=[
- {id:'ny1',name:'Новогодний сет №1',price:15000,fixed:1,img:'ny1.webp',items:[['Тарталетка с красной икрой','7 шт'],['Брускетта с ростбифом','5 шт'],['Тарталетка «Жульен»','7 шт'],['Брускетта с печёным перцем','5 шт'],['Бенто-салат «Оливье»',''],['Бенто-салат «Сельдь под шубой»','']]},
- {id:'ny2',name:'Новогодний сет №2',price:18000,fixed:1,img:'ny2.webp',items:[['Профитроли с печенью','7 шт'],['Тарталетка с королевской креветкой','7 шт'],['Тарталетка «Жульен»','7 шт'],['Брускетта с вяленым томатом','5 шт'],['Бенто-салат «Оливье»',''],['Бенто-салат «Сельдь под шубой»','']]},
- {id:'ny3',name:'Новогодний сет №3',price:22000,fixed:1,img:'ny3.webp',items:[['Канапе с креветкой','10 шт'],['Канапе с суджуком','10 шт'],['Брускетта с карамелизированной грушей','5 шт'],['Брускетта с красной рыбой','5 шт'],['Бенто-салат «Оливье»',''],['Бенто-салат «Сельдь под шубой»','']]}
-];
-var BASE=25,PER=15;
-function money(n){return Math.round(n).toLocaleString('ru-RU').replace(/ /g,' ')+' ₸'}
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function pcs(s){return s.items.length*PER}
-function est(s,g){return s.fixed?s.price:Math.round(s.price/BASE*g/1000)*1000}
-var g=25,cur=SETS[0];
-function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on')},2200)}
+(function(){
+'use strict';
+var DEF=window.DC_DEFAULT, API=window.DC_API, D=null;
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function money(n){return Math.round(+n||0).toLocaleString('ru-RU').replace(/ /g,' ')+' ₸'}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function fill(def,v){ /* недостающие поля берём из исходной версии */
+ if(Array.isArray(def))return Array.isArray(v)?v:def;
+ if(def&&typeof def==='object'){var o={};for(var k in def)o[k]=fill(def[k],v&&typeof v==='object'?v[k]:undefined);if(v&&typeof v==='object')for(var k2 in v)if(!(k2 in o))o[k2]=v[k2];return o}
+ return v===undefined||v===null?def:v}
+function ls(k,v){try{if(v===undefined){var r=localStorage.getItem(k);return r?JSON.parse(r):null}localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function ttl(t,em){return esc(t)+(em?' <em>'+esc(em)+'</em>':'')}
+function wa(text){return 'https://wa.me/'+D.contacts.wa+(text?'?text='+encodeURIComponent(text):'')}
+function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on')},2400)}
+function pcs(s){return (s.items||[]).reduce(function(a,x){return a+(+x.q||0)},0)}
+function base(){return +D.sets.guests||25}
+function est(s,g){return s.fixed?+s.price:Math.round(s.price/base()*g/1000)*1000}
+function allSets(){return D.sets.list.concat(D.ny.on?D.ny.list:[])}
+function prep(d){d=fill(DEF,d);d.ny.list.forEach(function(x){x.fixed=1});return d}
+function byId(id){var A=allSets();for(var i=0;i<A.length;i++)if(A[i].id===id)return A[i];return null}
+function show(id,on){var e=$(id);if(e)e.classList.toggle('hidden',!on);document.querySelectorAll('[data-sec="'+id+'"]').forEach(function(a){a.classList.toggle('hidden',!on)})}
+var g=25,cur=null;
 
-document.getElementById('setsGrid').innerHTML=SETS.map(function(s,i){
- var li=s.items.map(function(x,k){return '<li'+(k>=6?' class="x"':'')+'>'+esc(x)+'<span>'+PER+' шт</span></li>'}).join('')+'<li class="wd">Welcome drink<span>✓</span></li>';
- return '<article class="set reveal'+(s.items.length>6?' short':'')+'"><div class="frame"><img src="'+s.img+'" alt="Сет «'+esc(s.name)+'»" loading="lazy" style="object-position:'+s.pos+'"></div><div class="bd"><span class="no">СЕТ 0'+(i+1)+'</span><h3>'+esc(s.name)+'</h3><span class="meta">на 25 гостей · '+pcs(s)+' закусок</span><div class="price">'+money(s.price)+'</div><span class="pp">≈ '+money(s.price/BASE)+' на гостя</span><ul>'+li+'</ul>'+(s.items.length>6?'<button class="more" type="button">Весь состав ('+s.items.length+' позиций) ↓</button>':'')+'<a class="btn b-gold" href="#order" data-pick="'+s.id+'">Заказать этот сет</a></div></article>'}).join('');
-document.querySelectorAll('.set .more').forEach(function(b){var t0=b.textContent;b.onclick=function(){var c=b.closest('.set');c.classList.toggle('short');b.textContent=c.classList.contains('short')?t0:'Свернуть ↑'}});
-document.getElementById('cset').innerHTML=SETS.map(function(s){return '<button type="button" data-s="'+s.id+'">'+esc(s.name)+'</button>'}).join('');
-document.getElementById('st').innerHTML='<optgroup label="Сеты на 25 гостей">'+SETS.map(function(s){return '<option value="'+s.id+'">'+esc(s.name)+' — '+money(s.price)+'</option>'}).join('')+'</optgroup><optgroup label="Новогодние сеты">'+NY.map(function(s){return '<option value="'+s.id+'">'+esc(s.name)+' — '+money(s.price)+'</option>'}).join('')+'</optgroup><option value="own">Свой состав / не знаю</option>';
-document.getElementById('nySets').innerHTML=NY.map(function(s,i){return '<article class="nyset reveal"><div class="frame"><img src="'+s.img+'" alt="'+esc(s.name)+'" loading="lazy"></div><div class="bd"><span class="no">НОВЫЙ ГОД · СЕТ 0'+(i+1)+'</span><h3>'+esc(s.name)+'</h3><div class="price">'+money(s.price)+'</div><ul class="nylist">'+s.items.map(function(x){return '<li>'+esc(x[0])+(x[1]?'<span>'+x[1]+'</span>':'')+'</li>'}).join('')+'</ul><a class="btn" href="#order" data-pick="'+s.id+'">Забронировать этот сет</a></div></article>'}).join('');
-
-function calc(){
- document.getElementById('gv').textContent=g;document.getElementById('gr').value=g;
- document.querySelectorAll('#cset button').forEach(function(b){b.classList.toggle('on',b.dataset.s===cur.id)});
- var n=Math.round(pcs(cur)/BASE*g);
- document.getElementById('rp').textContent=money(est(cur,g));
- document.getElementById('rn').textContent=n;
- document.getElementById('rg').textContent=(pcs(cur)/BASE).toFixed(1).replace('.',',');
- formSum();
+function render(){
+ var c=D.contacts,tel='tel:+'+c.wa;
+ $('notice').textContent=D.notice.text||'';show('notice',D.notice.on&&D.notice.text);
+ $('brSmall').textContent=$('ftSmall').textContent=D.brand.small;$('brName').textContent=$('ftName').textContent=D.brand.name;
+ $('ftCopy').textContent=(D.brand.small?D.brand.small.charAt(0)+D.brand.small.slice(1).toLowerCase()+' ':'')+D.brand.name;
+ $('hdrTel').href=tel;$('pnTel').href=tel;$('pnTel').textContent=c.phone;
+ $('heroWa').href=$('fab').href=$('ftWa').href=wa('Здравствуйте, Диана! Хочу заказать фуршет.');$('ftWa').textContent='WhatsApp '+c.phone;
+ var ig='https://instagram.com/'+c.ig;$('igBtn').href=$('ftIg').href=ig;
+ /* hero */
+ $('heroEye').textContent=D.hero.eye;$('heroTitle').innerHTML=ttl(D.hero.title,D.hero.titleEm);$('heroLead').textContent=D.hero.lead;
+ $('heroImg').src=D.hero.img;$('heroImg').style.objectPosition=D.hero.imgPos||'50% 50%';$('heroImg2').src=D.hero.img2;$('heroImg2').style.objectPosition=D.hero.img2Pos||'50% 50%';
+ $('seal').innerHTML=esc(D.hero.seal)+(D.hero.sealSub?'<b>'+esc(D.hero.sealSub)+'</b>':'');show('seal',!!D.hero.seal);
+ $('facts').innerHTML=D.facts.map(function(f){return '<div><b>'+esc(f.b)+'</b><span>'+esc(f.t)+'</span></div>'}).join('');
+ var mq=D.marquee.map(function(x){return '<span>'+esc(x)+' <i>✦</i></span>'}).join('');$('marq').innerHTML=mq+mq;
+ /* sets */
+ var S=D.sets;$('setsEye').textContent=S.eye;$('setsTitle').innerHTML=ttl(S.title,S.titleEm);$('setsLead').textContent=S.lead;$('setsNote').textContent=S.note;
+ $('setsGrid').innerHTML=S.list.map(function(s,i){var long=s.items.length>6;
+  var li=s.items.map(function(x,k){return '<li'+(k>=6?' class="x"':'')+'>'+esc(x.n)+(+x.q?'<span>'+x.q+' шт</span>':'')+'</li>'}).join('')+(S.drink?'<li class="wd">'+esc(S.drink)+'<span>✓</span></li>':'');
+  return '<article class="set reveal'+(long?' short':'')+'">'+(s.img?'<div class="frame"><img src="'+esc(s.img)+'" alt="Сет «'+esc(s.name)+'»" loading="lazy" style="object-position:'+esc(s.pos||'50% 50%')+'"></div>':'')+'<div class="bd"><span class="no">СЕТ '+String(i+1).padStart(2,'0')+'</span><h3>'+esc(s.name)+'</h3><span class="meta">на '+base()+' гостей · '+pcs(s)+' закусок</span><div class="price">'+money(s.price)+'</div><span class="pp">≈ '+money(s.price/base())+' на гостя</span><ul>'+li+'</ul>'+(long?'<button class="more" type="button">Весь состав ('+s.items.length+' позиций) ↓</button>':'')+'<a class="btn b-gold" href="#order" data-pick="'+esc(s.id)+'">Заказать этот сет</a></div></article>'}).join('');
+ document.querySelectorAll('.set .more').forEach(function(b){var t0=b.textContent;b.onclick=function(){var c2=b.closest('.set');c2.classList.toggle('short');b.textContent=c2.classList.contains('short')?t0:'Свернуть ↑'}});
+ /* calc */
+ var C=D.calc;show('calc',C.on&&S.list.length);$('calcEye').textContent=C.eye;$('calcTitle').innerHTML=ttl(C.title,C.titleEm);$('calcLead').textContent=C.lead;$('calcHint').textContent=C.hint;
+ $('cset').innerHTML=S.list.map(function(s){return '<button type="button" data-s="'+esc(s.id)+'">'+esc(s.name)+'</button>'}).join('');
+ if(!cur||!byId(cur.id)||cur.fixed)cur=S.list[0]||null;
+ /* formats */
+ var F=D.formats;show('formats',F.on&&F.list.length);$('fmtEye').textContent=F.eye;$('fmtTitle').innerHTML=ttl(F.title,F.titleEm);
+ $('fmtList').innerHTML=F.list.map(function(x,i){return '<div class="reveal"><small>'+String(i+1).padStart(2,'0')+'</small><h3>'+esc(x.t)+'</h3><p>'+esc(x.d)+'</p></div>'}).join('');
+ /* new year */
+ var N=D.ny;show('ny',N.on&&N.list.length);$('nyEye').textContent=N.eye;$('nyTitle').innerHTML=ttl(N.title,N.titleEm);$('nyLead').textContent=N.lead;
+ $('nySets').innerHTML=N.list.map(function(s,i){return '<article class="nyset reveal">'+(s.img?'<div class="frame"><img src="'+esc(s.img)+'" alt="'+esc(s.name)+'" loading="lazy"></div>':'')+'<div class="bd"><span class="no">НОВЫЙ ГОД · СЕТ '+String(i+1).padStart(2,'0')+'</span><h3>'+esc(s.name)+'</h3><div class="price">'+money(s.price)+'</div><ul class="nylist">'+s.items.map(function(x){return '<li>'+esc(x.n)+(+x.q?'<span>'+x.q+' шт</span>':'')+'</li>'}).join('')+'</ul><a class="btn" href="#order" data-pick="'+esc(s.id)+'">Забронировать этот сет</a></div></article>'}).join('');
+ /* works */
+ var W=D.works;show('works',W.on&&W.list.some(function(x){return x.img}));$('wkEye').textContent=W.eye;$('wkTitle').innerHTML=ttl(W.title,W.titleEm);
+ $('gal').innerHTML=W.list.filter(function(x){return x.img}).map(function(x){return '<figure class="frame reveal" style="margin:0 0 14px"><img src="'+esc(x.img)+'" alt="'+esc(x.cap||'Фото работы')+'" loading="lazy">'+(x.cap?'<figcaption>'+esc(x.cap)+'</figcaption>':'')+'</figure>'}).join('');
+ /* steps */
+ var T=D.steps;show('stepsSec',T.on&&T.list.length);$('stEye').textContent=T.eye;$('stTitle').innerHTML=ttl(T.title,T.titleEm);
+ $('stList').innerHTML=T.list.map(function(x){return '<div class="reveal"><b>'+esc(x.t)+'</b><span>'+esc(x.d)+'</span></div>'}).join('');
+ /* order */
+ var O=D.order;$('orEye').textContent=O.eye;$('orTitle').innerHTML=ttl(O.title,O.titleEm);$('orLead').textContent=O.lead;
+ $('contactList').innerHTML='<a href="'+wa()+'" target="_blank" rel="noopener"><span class="ci"><svg><use href="#wa"/></svg></span><span><small>WhatsApp и звонки</small>'+esc(c.phone)+'</span></a>'+
+  (c.ig?'<a href="'+ig+'" target="_blank" rel="noopener"><span class="ci"><svg><use href="#ig"/></svg></span><span><small>Instagram</small>@'+esc(c.ig)+'</span></a>':'')+
+  (c.hours?'<div><span class="ci"><svg><use href="#clock"/></svg></span><span><small>Приём заказов</small>'+esc(c.hours)+'</span></div>':'')+
+  (c.city?'<div><span class="ci"><svg><use href="#pin"/></svg></span><span><small>Город</small>'+esc(c.city)+'</span></div>':'');
+ var fmv=$('fm').value,stv=$('st').value;
+ $('fm').innerHTML=O.formats.map(function(x){return '<option>'+esc(x)+'</option>'}).join('');if(fmv)$('fm').value=fmv;
+ $('st').innerHTML=(S.list.length?'<optgroup label="Сеты на '+base()+' гостей">'+S.list.map(function(s){return '<option value="'+esc(s.id)+'">'+esc(s.name)+' — '+money(s.price)+'</option>'}).join('')+'</optgroup>':'')+
+  (N.on&&N.list.length?'<optgroup label="Новогодние сеты">'+N.list.map(function(s){return '<option value="'+esc(s.id)+'">'+esc(s.name)+' — '+money(s.price)+'</option>'}).join('')+'</optgroup>':'')+'<option value="own">Свой состав / не знаю</option>';
+ if(stv&&byId(stv))$('st').value=stv;
+ $('ftAbout').textContent=D.footer.about;
+ calc();observe();
 }
-function byId(id){var A=SETS.concat(NY);for(var i=0;i<A.length;i++)if(A[i].id===id)return A[i];return null}
-function formSum(){var s=byId(document.getElementById('st').value),gg=+document.getElementById('gs').value||0;document.getElementById('fs').textContent=s&&(s.fixed||gg)?money(est(s,gg)):'уточним в WhatsApp'}
-document.getElementById('gr').oninput=function(){g=+this.value;calc()};
+function calc(){
+ if(!cur)return;$('gv').textContent=g;$('gr').value=g;
+ document.querySelectorAll('#cset button').forEach(function(b){b.classList.toggle('on',b.dataset.s===cur.id)});
+ $('rp').textContent=money(est(cur,g));$('rn').textContent=Math.round(pcs(cur)/base()*g);$('rg').textContent=(pcs(cur)/base()).toFixed(1).replace('.',',');
+ formSum()}
+function formSum(){var s=byId($('st').value),gg=+$('gs').value||0;$('fs').textContent=s&&(s.fixed||gg)?money(est(s,gg)):'уточним в WhatsApp'}
+$('gr').oninput=function(){g=+this.value;calc()};
 document.querySelectorAll('.guests button').forEach(function(b){b.onclick=function(){g=Math.max(5,Math.min(500,g+ +b.dataset.d));calc()}});
-document.getElementById('cset').onclick=function(e){var b=e.target.closest('button');if(b){cur=byId(b.dataset.s);calc()}};
-document.getElementById('calcGo').onclick=function(){document.getElementById('st').value=cur.id;document.getElementById('gs').value=g;formSum()};
-document.getElementById('st').onchange=formSum;document.getElementById('gs').oninput=formSum;
-document.addEventListener('click',function(e){var a=e.target.closest('[data-pick]');if(a){var s=byId(a.dataset.pick);document.getElementById('st').value=s.id;document.getElementById('fm').value=s.fixed?'Новогодний сет':'Фуршет';formSum();toast('Выбран: '+s.name)}});
-(function(){var d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());document.getElementById('dt').min=d.toISOString().slice(0,10)})();
-calc();
-
-document.getElementById('f').onsubmit=function(e){e.preventDefault();
- var v=function(i){return document.getElementById(i).value.trim()};var s=byId(v('st'));
- var L=['Здравствуйте, Диана! Заявка с сайта ✨','','Формат: '+v('fm'),'Сет: '+(s?s.name+' ('+money(s.price)+(s.fixed?'':' на 25 гостей')+')':'свой состав / нужна помощь с выбором'),'Гостей: '+(v('gs')||'—')];
+$('cset').onclick=function(e){var b=e.target.closest('button');if(b){cur=byId(b.dataset.s);calc()}};
+$('calcGo').onclick=function(){if(cur){$('st').value=cur.id;$('gs').value=g}formSum()};
+$('st').onchange=formSum;$('gs').oninput=formSum;
+document.addEventListener('click',function(e){var a=e.target.closest('[data-pick]');if(a){var s=byId(a.dataset.pick);if(!s)return;$('st').value=s.id;var want=s.fixed?'Новогодний сет':'Фуршет';if([].some.call($('fm').options,function(o){return o.text===want}))$('fm').value=want;formSum();toast('Выбран: '+s.name)}});
+(function(){var d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());$('dt').min=d.toISOString().slice(0,10);$('yr').textContent=new Date().getFullYear()})();
+$('f').onsubmit=function(e){e.preventDefault();
+ var v=function(i){return $(i).value.trim()};var s=byId(v('st'));
+ var L=['Здравствуйте, Диана! Заявка с сайта ✨','','Формат: '+v('fm'),'Сет: '+(s?s.name+' ('+money(s.price)+(s.fixed?'':' на '+base()+' гостей')+')':'свой состав / нужна помощь с выбором'),'Гостей: '+(v('gs')||'—')];
  if(s&&!s.fixed&&+v('gs'))L.push('Примерно: '+money(est(s,+v('gs'))));
  L.push('Дата: '+(v('dt')?v('dt').split('-').reverse().join('.'):'—')+(v('tm')?', '+v('tm'):''));
  if(v('pl'))L.push('Место: '+v('pl'));if(v('cm'))L.push('Пожелания: '+v('cm'));
  L.push('','Имя: '+v('n'),'Телефон: '+v('p'));
- var u='https://wa.me/'+WA+'?text='+encodeURIComponent(L.join('\n'));var w=window.open(u,'_blank');if(!w)location.href=u;
+ try{fetch(API+'/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:v('n'),phone:v('p'),format:v('fm'),set:s?s.name:'Свой состав',price:s?est(s,+v('gs')||base()):0,guests:v('gs'),date:v('dt'),time:v('tm'),place:v('pl'),comment:v('cm')})}).catch(function(){})}catch(x){}
+ var u=wa(L.join('\n'));var w=window.open(u,'_blank');if(!w)location.href=u;
  toast('Заявка открылась в WhatsApp — нажмите «Отправить»')};
 
-function tog(o){document.getElementById('panel').classList.toggle('on',!!o)}
+window.tog=function(o){$('panel').classList.toggle('on',!!o)};
 function setT(x){document.documentElement.dataset.theme=x;document.querySelectorAll('#th button').forEach(function(b){b.classList.toggle('on',b.dataset.t===x)});try{localStorage.setItem('dc_th',x)}catch(e){}}
 document.querySelectorAll('#th button').forEach(function(b){b.onclick=function(){setT(b.dataset.t)}});
-var t0='light';try{t0=localStorage.getItem('dc_th')||'light'}catch(e){}setT(t0);
+var t0='light';try{t0=localStorage.getItem('dc_th')||'light'}catch(e){}setT(t0==='dark'?'dark':'light');
 var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:.08,rootMargin:'0px 0px -40px 0px'}):null;
-document.querySelectorAll('.reveal').forEach(function(el){io?io.observe(el):el.classList.add('on')});
+function observe(){document.querySelectorAll('.reveal:not(.on)').forEach(function(el){io?io.observe(el):el.classList.add('on')})}
+
+/* 1) сразу показываем последнюю сохранённую версию, 2) подтягиваем свежую с сервера */
+D=prep(ls('dc_data'));render();
+fetch(API+'/data',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+ if(d&&typeof d==='object'&&d.sets){ls('dc_data',d);var nd=prep(d);if(JSON.stringify(nd)!==JSON.stringify(D)){D=nd;render()}}
+ else if(d===null){try{localStorage.removeItem('dc_data')}catch(e){}var dd=prep(null);if(JSON.stringify(dd)!==JSON.stringify(D)){D=dd;render()}}
+}).catch(function(){});
+})();
 </script>
 </body>
 </html>
